@@ -1,6 +1,8 @@
 ---
 name: skill-context-budget
 description: "Measure per-turn token cost of installed skills, CLAUDE.md/AGENTS.md and MCP tool definitions, then rank what to trim. Use when context fills fast, before installing many skills, or when auditing context overhead."
+metadata:
+  version: "1.0.0"
 ---
 
 # Skill Context Budget
@@ -13,6 +15,14 @@ Find out what your setup costs in tokens on every turn, then decide what to trim
 - "My context fills very fast, what should I cut?"
 - "Audit my CLAUDE.md and my MCP servers by cost."
 - "I have too many skills installed."
+
+## When NOT to use
+
+- Rewriting a long context file once you know it is expensive: use agent-docs-compressor.
+- Finding skills that duplicate or contradict each other: use skill-overlap-detector.
+- Exact token counts for a specific model or bill: the script estimates; use the provider tokenizer or usage reports, or llm-finops for spend.
+- MCP servers whose tool lists are only available at runtime: the script does not connect to servers, so pass it exported tool definitions.
+- Making a skill trigger more reliably: use skill-trigger-writer.
 
 ## Always loaded vs on demand
 
